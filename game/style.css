@@ -1,0 +1,103 @@
+/* Sunpatch Garden Deluxe — warm, readable garden UI. No web fonts, no images. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+  background: #2e4a2f;
+  color: #2b2118;
+  min-height: 100vh;
+}
+#topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  background: linear-gradient(#fff6df, #ffe9b8);
+  border-bottom: 3px solid #b5793b;
+  padding: 8px 14px;
+}
+#topbar .title { font-size: 22px; font-weight: 800; color: #5b3a17; letter-spacing: .3px; }
+#topbar .title small { display: block; font-size: 11px; font-weight: 600; color: #8a6a3f; }
+.pill {
+  background: #fffdf4; border: 2px solid #d9b26a; border-radius: 999px;
+  padding: 4px 12px; font-size: 14px; font-weight: 700; color: #5b3a17;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.pill .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.cal {
+  margin-left: auto; display: flex; align-items: center; gap: 10px;
+  background: #fffdf4; border: 2px solid #d9b26a; border-radius: 12px; padding: 5px 12px;
+}
+.cal .season { font-size: 16px; font-weight: 800; color: #5b3a17; }
+.cal .pips { display: flex; gap: 4px; }
+.cal .pip { width: 13px; height: 13px; border-radius: 50%; background: #e8d9b8; border: 1px solid #c9a65e; }
+.cal .pip.done { background: #7fb069; }
+.cal .pip.today { background: #ffb703; box-shadow: 0 0 0 2px #fff3cf; }
+.cal .wx { font-size: 13px; font-weight: 700; color: #41628f; }
+#layout { display: flex; gap: 0; align-items: stretch; }
+#panel {
+  width: 372px; min-width: 372px; padding: 10px 10px 14px;
+  background: linear-gradient(#fdf3d8, #f7e7c3);
+  border-right: 3px solid #b5793b;
+  overflow-y: auto; max-height: calc(100vh - 64px);
+}
+#stage { flex: 1; padding: 10px; background: #87b06a; display: flex; flex-direction: column; align-items: center; }
+#garden {
+  background: #a8d8f0; border: 3px solid #5b3a17; border-radius: 14px;
+  width: 880px; max-width: 100%; height: auto; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+#objective {
+  margin-top: 8px; width: 880px; max-width: 100%;
+  background: #fff6df; border: 2px solid #b5793b; border-radius: 10px;
+  padding: 7px 12px; font-size: 14px; font-weight: 700; color: #5b3a17; text-align: center;
+}
+.card {
+  background: #fffdf4; border: 2px solid #d9b26a; border-radius: 12px;
+  padding: 8px 10px; margin-bottom: 10px;
+}
+.card h3 { margin: 0 0 7px; font-size: 14px; color: #5b3a17; letter-spacing: .4px; text-transform: uppercase; }
+.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 13px; }
+.row .grow { flex: 1; }
+.row .name { font-weight: 700; }
+.row .sub { color: #7a6547; font-size: 11px; }
+.star { color: #e09f00; font-weight: 800; }
+button {
+  font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  background: #7fb069; color: #fff; border: 2px solid #4c7a3f; border-radius: 8px;
+  padding: 4px 9px;
+}
+button:hover:not(:disabled) { background: #8fc07a; }
+button:disabled { background: #cbbfa5; border-color: #a8977a; cursor: default; }
+button.sel { background: #ffb703; border-color: #b5793b; color: #5b3a17; }
+button.sell { background: #e07a5f; border-color: #a44a32; }
+button.sell:hover:not(:disabled) { background: #ea8a6f; }
+button.big { font-size: 14px; padding: 8px 14px; width: 100%; background: #41628f; border-color: #2b4465; }
+button.big:hover:not(:disabled) { background: #5279ad; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tools button { padding: 7px 6px; font-size: 13px; }
+.meter { height: 10px; background: #e8d9b8; border: 1px solid #c9a65e; border-radius: 6px; overflow: hidden; flex: 1; }
+.meter > div { height: 100%; background: #4aa3df; }
+.meter.quest > div { background: #e09f00; }
+.quest { border-top: 1px dashed #d9b26a; padding: 5px 0; }
+.quest:first-of-type { border-top: none; }
+.quest .qtext { font-size: 13px; font-weight: 700; }
+.quest .qrew { font-size: 11px; color: #7a6547; }
+.owned { color: #4c7a3f; font-weight: 800; font-size: 12px; }
+#festival-banner {
+  background: linear-gradient(90deg, #e07a5f, #ffb703, #7fb069);
+  color: #fff; font-weight: 800; font-size: 14px; text-align: center;
+  border-radius: 10px; padding: 7px 8px; margin-bottom: 10px; border: 2px solid #5b3a17;
+}
+#help {
+  position: fixed; inset: 0; background: rgba(30,20,10,.55);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+#help .box {
+  background: #fffdf4; border: 3px solid #b5793b; border-radius: 16px;
+  max-width: 560px; width: 92%; padding: 18px 22px; font-size: 14px; line-height: 1.5;
+}
+#help h2 { margin-top: 0; color: #5b3a17; }
+#help kbd { background: #f0e2c0; border: 1px solid #c9a65e; border-radius: 4px; padding: 0 5px; font-family: inherit; }
+@media (max-width: 900px) {
+  #layout { flex-direction: column; }
+  #panel { width: 100%; min-width: 0; max-height: none; order: 2; }
+  #stage { order: 1; }
+}
