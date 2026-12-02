@@ -70,7 +70,7 @@ function refuse(error: unknown): void {
   for (const problem of screenshotProblems()) {
     lines.push(`Check: ${problem}`);
   }
-  lines.push('Fix the item above, then run: MAKEFUN_OUTPUT_DIR=out node main.ts');
+  lines.push('Repair the flagged item, then rebuild the dossier with: MAKEFUN_OUTPUT_DIR=out node main.ts');
   console.error(lines.join('\n'));
   process.exitCode = 1;
 }

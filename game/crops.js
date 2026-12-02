@@ -140,6 +140,7 @@
 
   SG.drawBeds = function (ctx, G, t) {
     var winter = G.season === 3;
+    var arcRows = [];
     for (var row = 0; row < 3; row++) {
       /* sprinkler head + spray arcs for this row */
       if (G.sprinklers[row]) {
@@ -148,24 +149,7 @@
         ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#8ecdf5';
         ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.fill();
-        if (G.sprinklerFx > 0 || G.scene === 2) {
-          ctx.save();
-          ctx.strokeStyle = 'rgba(110,190,245,0.8)'; ctx.lineWidth = 2.4;
-          for (var a = 0; a < 5; a++) {
-            var spread = (a - 2) * 26;
-            ctx.beginPath();
-            ctx.moveTo(sx + 6, sy - 4);
-            ctx.quadraticCurveTo(sx + 180, sy - 58 + spread * 0.3, sx + 360 + spread * 2.2, sy + 16 + spread * 0.4);
-            ctx.stroke();
-          }
-          ctx.fillStyle = 'rgba(140,210,250,0.9)';
-          for (var d = 0; d < 14; d++) {
-            var fx = sx + 30 + ((d * 37 + Math.floor(t * 0.05)) % 330);
-            var fy = sy - 30 + ((d * 23) % 46);
-            ctx.beginPath(); ctx.arc(fx, fy, 2.2, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.restore();
-        }
+        if (G.sprinklerFx > 0 || G.scene === 2) arcRows.push(row);
       }
       for (var col = 0; col < 4; col++) {
         var bed = G.beds[row * 4 + col];
@@ -231,6 +215,27 @@
           SG.rr(ctx, r.x - 6, r.y - 6, r.w + 12, r.h + 12, 12); ctx.stroke();
         }
       }
+    }
+    /* sprinkler spray arcs drawn last so they arc over the beds */
+    for (var ai = 0; ai < arcRows.length; ai++) {
+      var arow = arcRows[ai];
+      var asx = 232, asy = SG.BED_Y[arow] + 47;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(80,175,245,0.95)'; ctx.lineWidth = 3.4;
+      for (var a = 0; a < 6; a++) {
+        var spread = (a - 2.5) * 26;
+        ctx.beginPath();
+        ctx.moveTo(asx + 6, asy - 4);
+        ctx.quadraticCurveTo(asx + 190, asy - 66 + spread * 0.3, asx + 380 + spread * 2.2, asy + 18 + spread * 0.4);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(120,205,255,0.95)';
+      for (var d = 0; d < 26; d++) {
+        var fx = asx + 30 + ((d * 37 + Math.floor(t * 0.05)) % 360);
+        var fy = asy - 38 + ((d * 23) % 56);
+        ctx.beginPath(); ctx.arc(fx, fy, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     }
   };
 })();

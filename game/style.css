@@ -51,10 +51,10 @@ body {
 }
 .card {
   background: #fffdf4; border: 2px solid #d9b26a; border-radius: 12px;
-  padding: 8px 10px; margin-bottom: 10px;
+  padding: 6px 9px; margin-bottom: 7px;
 }
-.card h3 { margin: 0 0 7px; font-size: 14px; color: #5b3a17; letter-spacing: .4px; text-transform: uppercase; }
-.row { display: flex; align-items: center; gap: 6px; margin: 4px 0; font-size: 13px; }
+.card h3 { margin: 0 0 4px; font-size: 13px; color: #5b3a17; letter-spacing: .4px; text-transform: uppercase; }
+.row { display: flex; align-items: center; gap: 6px; margin: 2px 0; font-size: 13px; }
 .row .grow { flex: 1; }
 .row .name { font-weight: 700; }
 .row .sub { color: #7a6547; font-size: 11px; }

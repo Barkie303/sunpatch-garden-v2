@@ -86,7 +86,7 @@
     if (dry > 0) return dry + ' growing bed(s) are thirsty. Water them, then sleep so they grow.';
     if (G.water === 0) return 'Your watering can is empty — click the well on the right to refill it.';
     if (empty > 0) return 'Hoe a bed, plant a seed, water it, then sleep. Finish quests to start the Bloom Festival.';
-    return 'Everything is growing. Sleep to advance the day, or sell your harvest for coins.';
+    return 'Every bed is on its way. Sleep to greet tomorrow, or sell the harvest and watch the coins climb.';
   }
   function refresh() {
     SG.refreshUI(G);
